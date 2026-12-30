@@ -6,10 +6,10 @@ export default async function handler(req, res) {
   const { action } = req.query;
 
   if (action === 'login' && req.method === 'POST') {
-    if (req.body.password !== (process.env.ADMIN_PASSWORD || '11121128')) {
+    if (req.body.password !== (process.env.ADMIN_PASSWORD || '111211')) {
       return res.json({ success: false, error: 'Password salah' });
     }
-    const secret = process.env.ADMIN_TOKEN_SECRET || '11121128';
+    const secret = process.env.ADMIN_TOKEN_SECRET || '111211';
     const token = crypto.createHmac('sha256', secret).update((process.env.ADMIN_PASSWORD || 'NexaPediaSync') + '|NexaPedia').digest('hex');
     return res.json({ success: true, token });
   }
